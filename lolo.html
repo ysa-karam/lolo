@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قصة حب يسى و نفين ❤️</title>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- SYSTEM CONFIGURATION & TOKENS --- */
+      :root {
+        --bg-base: #06020b;
+        --primary: #ff4d6d;
+        --primary-glow: rgba(255, 77, 109, 0.4);
+        --secondary: #9d4edd;
+        --secondary-glow: rgba(157, 78, 221, 0.3);
+        --accent: #ff85a2;
+        --text-main: #f8f9fa;
+        --text-muted: #bda0bc;
+        --glass-bg: rgba(15, 8, 25, 0.65);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --font-family: "Cairo", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        background-color: var(--bg-base);
+        color: var(--text-main);
+        font-family: var(--font-family);
+        overflow-x: hidden;
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      /* --- BACKGROUND KINETIC ENGINE --- */
+      #canvas-ambient {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .gradient-glow-field {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 0;
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(157, 78, 221, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(255, 77, 109, 0.15) 0%,
+            transparent 50%
+          );
+        filter: blur(40px);
+        pointer-events: none;
+        animation: pulseGlow 12s ease-in-out infinite alternate;
+      }
+
+      @keyframes pulseGlow {
+        0% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.1);
+          opacity: 1;
+        }
+      }
+
+      /* --- UTILITIES & LAYOUT CONTAINER --- */
+      .scroller-view {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+      }
+
+      section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+        width: 100%;
+      }
+
+      .glass-panel {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 40px;
+        width: 100%;
+        max-width: 650px;
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.4),
+          inset 0 1px 2px rgba(255, 255, 255, 0.1);
+        text-align: center;
+        transition:
+          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.4s;
+      }
+
+      /* --- CINEMATIC INTRO OVERLAY --- */
+      #intro-portal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #030107;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+      }
+
+      .intro-heart {
+        font-size: 4rem;
+        animation: pulseIntro 1.8s ease-in-out infinite;
+        filter: drop-shadow(0 0 20px var(--primary));
+        margin-bottom: 20px;
+      }
+
+      .intro-text {
+        font-size: 2.2rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, var(--text-main), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 1s forwards 0.4s;
+        text-shadow: 0 0 30px rgba(255, 77, 109, 0.3);
+      }
+
+      @keyframes pulseIntro {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.15);
+        }
+      }
+
+      /* --- GLOBAL AUDIO INTERFACE --- */
+      .music-controller {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 1000;
+        background: rgba(15, 8, 25, 0.8);
+        border: 1px solid var(--glass-border);
+        padding: 10px 18px;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        user-select: none;
+        transition: all 0.3s;
+      }
+
+      .music-controller:hover {
+        border-color: var(--primary);
+        box-shadow: 0 0 15px var(--primary-glow);
+      }
+
+      .music-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        width: 20px;
+        height: 18px;
+      }
+
+      .music-bar {
+        width: 3px;
+        height: 100%;
+        background-color: var(--primary);
+        border-radius: 2px;
+        transform-origin: bottom;
+        animation: barDance 1.2s ease-in-out infinite alternate;
+        animation-play-state: paused;
+      }
+
+      .music-bar:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .music-bar:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      .music-controller.playing .music-bar {
+        animation-play-state: running;
+      }
+
+      .music-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      @keyframes barDance {
+        0% {
+          transform: scaleY(0.2);
+        }
+        100% {
+          transform: scaleY(1);
+        }
+      }
+
+      /* --- HERO SECTION ELEMENT STYLES --- */
+      .hero-heart-anchor {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 25px;
+      }
+
+      .hero-heart-main {
+        font-size: 5rem;
+        animation: coreHeartbeat 1.4s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: inline-block;
+        filter: drop-shadow(0 0 25px var(--primary));
+      }
+
+      @keyframes coreHeartbeat {
+        0%,
+        40%,
+        100% {
+          transform: scale(1);
+        }
+        20%,
+        60% {
+          transform: scale(1.12);
+        }
+      }
+
+      .main-title {
+        font-size: 2.5rem;
+        font-weight: 900;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-narrative {
+        color: var(--text-muted);
+        font-size: 1.15rem;
+        margin-bottom: 35px;
+        text-align: justify;
+        text-justify: inter-word;
+      }
+
+      .action-button {
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        padding: 16px 40px;
+        font-family: var(--font-family);
+        font-size: 1.2rem;
+        font-weight: 700;
+        border-radius: 50px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 8px 25px var(--primary-glow);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .action-button:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(255, 77, 109, 0.6);
+      }
+
+      .action-button:active {
+        transform: translateY(-1px);
+      }
+
+      .hidden-revelation {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        margin-top: 0;
+      }
+
+      .hidden-revelation.unveiled {
+        max-height: 200px;
+        opacity: 1;
+        margin-top: 30px;
+        padding: 20px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      }
+
+      .secret-message-text {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--accent);
+        text-shadow: 0 0 15px rgba(255, 133, 162, 0.4);
+      }
+
+      /* --- SCROLL REVEAL ARCHEOLOGY --- */
+      .reveal-node {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
+          transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+      }
+
+      .reveal-node.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- THE ROMANTIC TIMELINE --- */
+      .timeline-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .timeline-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 30px;
+        width: 3px;
+        background: linear-gradient(
+          to bottom,
+          var(--primary),
+          var(--secondary),
+          transparent
+        );
+        box-shadow: 0 0 10px var(--primary-glow);
+      }
+
+      .timeline-card {
+        position: relative;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 25px;
+        margin-right: 65px;
+        margin-bottom: 40px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: all 0.4s ease;
+      }
+
+      .timeline-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+        transform: scale(1.02);
+      }
+
+      .timeline-marker {
+        position: absolute;
+        top: 25px;
+        right: -46px;
+        width: 24px;
+        height: 24px;
+        background: var(--bg-base);
+        border: 4px solid var(--primary);
+        border-radius: 50%;
+        z-index: 5;
+        box-shadow: 0 0 15px var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .timeline-date {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .timeline-content {
+        font-size: 1.1rem;
+        color: var(--text-main);
+        font-weight: 600;
+      }
+
+      /* --- INTERACTIVE LOVE METER & ENGAGEMENT BLOCK --- */
+      .meter-container {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        height: 16px;
+        border-radius: 50px;
+        margin: 25px 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+      }
+
+      .meter-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--secondary), var(--primary));
+        box-shadow: 0 0 15px var(--primary);
+        transition: width 0.1s ease;
+      }
+
+      .meter-value {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-top: 10px;
+      }
+
+      /* --- MEMORIES GRID GRID MATRIX --- */
+      .memories-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        width: 100%;
+        max-width: 650px;
+      }
+
+      .memory-cell {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        padding: 35px 20px;
+        border-radius: 20px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--text-main);
+        cursor: pointer;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .memory-cell::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        transform: scale(0);
+        transition: transform 0.6s ease;
+      }
+
+      .memory-cell:hover::before {
+        transform: scale(1);
+      }
+
+      .memory-cell:hover {
+        transform: translateY(-8px) scale(1.03);
+        border-color: var(--accent);
+        box-shadow: 0 15px 35px rgba(157, 78, 221, 0.3);
+        color: var(--accent);
+      }
+
+      /* --- LETTERS ANCHORED STYLING --- */
+      .letter-envelope {
+        text-align: right;
+        line-height: 2;
+        font-size: 1.15rem;
+        font-weight: 400;
+        color: #f1f1f5;
+        position: relative;
+      }
+
+      .typewriter-cursor {
+        display: inline-block;
+        width: 3px;
+        background-color: var(--primary);
+        margin-right: 4px;
+        animation: blink 0.8s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* --- QUOTES INTERACTIVE SLIDER --- */
+      .quote-slider-wrap {
+        position: relative;
+        min-height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .quote-slide {
+        position: absolute;
+        opacity: 0;
+        transform: translateX(30px);
+        transition: all 0.6s ease;
+        width: 100%;
+        font-style: italic;
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .quote-slide.active-slide {
+        position: relative;
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* --- NOTIFICATION FLOATING MANAGER --- */
+      .toast-popup {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: rgba(20, 10, 35, 0.9);
+        border: 1px solid var(--primary);
+        box-shadow: 0 10px 30px var(--primary-glow);
+        padding: 15px 25px;
+        border-radius: 50px;
+        z-index: 10000;
+        font-weight: 700;
+        color: white;
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .toast-popup.visible {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* --- FINAL END BLOCK --- */
+      .final-hero {
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(45deg, #fff, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 20px;
+      }
+
+      footer {
+        margin-top: 50px;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 20px;
+        letter-spacing: 1px;
+      }
+
+      /* --- OVER ARCHING RESPONSIVE ENGINE (MOBILE-FIRST) --- */
+      @media (max-width: 768px) {
+        section {
+          padding: 60px 15px;
+        }
+        .glass-panel {
+          padding: 30px 20px;
+        }
+        .main-title {
+          font-size: 1.85rem;
+        }
+        .intro-text {
+          font-size: 1.6rem;
+        }
+        .hero-narrative {
+          font-size: 1.05rem;
+        }
+        .timeline-container::before {
+          right: 15px;
+        }
+        .timeline-card {
+          margin-right: 40px;
+          padding: 20px;
+        }
+        .timeline-marker {
+          right: -31px;
+          width: 18px;
+          height: 18px;
+          border-width: 3px;
+        }
+        .memories-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        .memory-cell {
+          padding: 25px 15px;
+          font-size: 1.15rem;
+        }
+        .final-hero {
+          font-size: 2rem;
+        }
+        .toast-popup {
+          left: 20px;
+          right: 20px;
+          text-align: center;
+          bottom: 20px;
+        }
+      }
+
+      /* UTILITY ANIMATION HELPERS */
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- INTERACTIVE BACKGROUND BACKDROP -->
+    <div class="gradient-glow-field"></div>
+    <canvas id="canvas-ambient"></canvas>
+
+    <!-- INTRO DIALOG MANAGER -->
+    <div id="intro-portal">
+      <div class="intro-heart">❤️</div>
+      <div class="intro-text">قصة حب يسى و نفين ❤️</div>
+    </div>
+
+    <!-- AUDIO CONTROLLER LAYER -->
+    <div
+      class="music-controller"
+      id="global-music-engine"
+      onclick="toggleAudioSystem()"
+    >
+      <div class="music-bars">
+        <div class="music-bar"></div>
+        <div class="music-bar"></div>
+        <div class="music-bar"></div>
+      </div>
+      <div class="music-label" id="music-engine-status">تشغيل الموسيقى 🎵</div>
+    </div>
+
+    <!-- SITE CORE SCROLLER VIEW -->
+    <div class="scroller-view">
+      <!-- HERO CORE VIEW -->
+      <section id="hero-view">
+        <div class="glass-panel reveal-node">
+          <div class="hero-heart-anchor">
+            <span class="hero-heart-main">❤️</span>
+          </div>
+          <h1 class="main-title">إلى أجمل حاجة حصلت في حياتي ❤️</h1>
+          <p class="hero-narrative">
+            نفين.. أنتي لستي مجرد شخص مر في حياتي، بل أنتي الحياة بأكملها التي
+            كنت أتمناها دائماً. دخلتِ إلى عالمي وحولتي كل الانكسارات إلى أمل،
+            وكل المخاوف إلى أمان مطلق. أجد في تفاصيلك وطناً دافئاً يحميني من
+            قسوة العالم، وفي صوتك سلاماً يملأ روحي بالراحة والطمأنينة. أنتي
+            السعادة الحقيقية التي رزقني الله بها، والملجأ الذي أفر إليه دائماً.
+          </p>
+          <button class="action-button" onclick="triggerLoveSurge(this)">
+            اضغطي هنا يا قلبي 🥺
+          </button>
+
+          <div class="hidden-revelation" id="hero-secret-capsule">
+            <p class="secret-message-text">
+              مهما حصل… هفضل أحبك وأختارك كل يوم ❤️
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE VIEW -->
+      <section id="timeline-view">
+        <div class="timeline-container">
+          <!-- EVENT 1 -->
+          <div class="timeline-card reveal-node">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date"><span>📅</span> 14 / 8 / 2025</div>
+            <div class="timeline-content">
+              أول مرة أشوفها وتدخل حياتي وقلبي ومن اللحظة دي كل حاجة اتغيرت ❤️
+            </div>
+          </div>
+
+          <!-- EVENT 2 -->
+          <div class="timeline-card reveal-node">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date"><span>📅</span> 1 / 1 / 2026</div>
+            <div class="timeline-content">
+              أول كلمة بحبك.. الكلمة اللي خرجت من أعماق قلبي لتسكن قلبك للأبد ❤️
+            </div>
+          </div>
+
+          <!-- EVENT 3 -->
+          <div class="timeline-card reveal-node">
+            <div class="timeline-marker"></div>
+            <div class="timeline-date"><span>📅</span> 8 / 4 / 2026</div>
+            <div class="timeline-content">
+              أول مقابلة بينا.. لما العيون اتقت والوقت وقف ومبقاش في الكون غيرنا
+              ❤️
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOVE LETTER VIEW -->
+      <section id="letter-view">
+        <div class="glass-panel reveal-node">
+          <h2 class="main-title" style="font-size: 2rem; margin-bottom: 25px">
+            رسالتي الأبدية لكِ 💌
+          </h2>
+          <div class="letter-envelope" id="autotype-letter-container">
+            <!-- Text injected iteratively via JavaScript Engine -->
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMORIES MATRIX VIEW -->
+      <section id="memories-view">
+        <div
+          class="glass-panel reveal-node"
+          style="background: transparent; border: none; box-shadow: none"
+        >
+          <h2 class="main-title" style="font-size: 2rem; margin-bottom: 35px">
+            أشياء أعشقها فيكِ ✨
+          </h2>
+          <div class="memories-grid">
+            <div
+              class="memory-cell"
+              onclick="triggerLocalSparkle(event, 'ضحكتك بتنور دنيتي كلها')"
+            >
+              ضحكتك 💖
+            </div>
+            <div
+              class="memory-cell"
+              onclick="triggerLocalSparkle(event, 'اهتمامك بيا بيخليني ملك')"
+            >
+              اهتمامك 🥰
+            </div>
+            <div
+              class="memory-cell"
+              onclick="
+                triggerLocalSparkle(event, 'صوتك هو الأمان والراحة لروحي')
+              "
+            >
+              صوتك 🗣️
+            </div>
+            <div
+              class="memory-cell"
+              onclick="triggerLocalSparkle(event, 'وجودك جنبي بيلغي كل مشاكلي')"
+            >
+              وجودك 👑
+            </div>
+            <div
+              class="memory-cell"
+              onclick="
+                triggerLocalSparkle(
+                  event,
+                  'حضنك هو المكان الوحيد اللي برتاح فيه',
+                )
+              "
+            >
+              حضنك 🤗
+            </div>
+            <div
+              class="memory-cell"
+              onclick="triggerLocalSparkle(event, 'طريقتك وكل تفاصيلك بتسحرني')"
+            >
+              طريقتك 🌸
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE SYSTEMS HUB -->
+      <section id="interactive-hub-view">
+        <div class="glass-panel reveal-node">
+          <h2 class="main-title" style="font-size: 2rem">
+            مقياس حبك في قلبي 🧪
+          </h2>
+          <p style="color: var(--text-muted); margin-bottom: 10px">
+            اضغطي باستمرار لرفع المقياس
+          </p>
+
+          <button
+            class="action-button"
+            style="padding: 12px 30px; font-size: 1rem"
+            onmousedown="startLoveMeterFill()"
+            onmouseup="stopLoveMeterFill()"
+            ontouchstart="startLoveMeterFill()"
+            ontouchend="stopLoveMeterFill()"
+          >
+            اضغطي هنا طويلاً ❤️
+          </button>
+
+          <div class="meter-container">
+            <div class="meter-fill" id="love-meter-fluid"></div>
+          </div>
+          <div class="meter-value" id="love-meter-counter">0%</div>
+
+          <hr
+            style="
+              border: 0;
+              border-top: 1px solid rgba(255, 255, 255, 0.1);
+              margin: 35px 0;
+            "
+          />
+
+          <h3 style="margin-bottom: 20px; color: var(--accent)">
+            همسات عشوائية لقلبك 💭
+          </h3>
+          <div class="quote-slider-wrap">
+            <div class="quote-slide active-slide">
+              "أنتي لستي جزءاً مني، أنتي كلي."
+            </div>
+            <div class="quote-slide">"وإني أدعو الله بكِ في كل صلاة وعمر."</div>
+            <div class="quote-slide">
+              "في عيونك أرى مستقبلاً جميلاً لا أرجو غيره."
+            </div>
+            <div class="quote-slide">"ملكتي قلبي وعقلي وكل نبضة في كياني."</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CINEMATIC DESTINATION OUTRO -->
+      <section id="outro-view">
+        <div
+          class="glass-panel reveal-node"
+          style="border: none; background: transparent; box-shadow: none"
+        >
+          <h2 class="final-hero">إنتي أجمل صدفة حصلتلي ❤️</h2>
+          <p
+            style="
+              color: var(--text-muted);
+              font-size: 1.2rem;
+              margin-bottom: 20px;
+            "
+          >
+            حكايتنا مستمرة، وحبي ليكي هيعيش ويكبر كل ثانية وللأبد.
+          </p>
+          <div style="font-size: 3rem; animation: pulseIntro 2s infinite">
+            ∞
+          </div>
+
+          <footer>Made with love by يسى ❤️</footer>
+        </div>
+      </section>
+    </div>
+
+    <!-- TOAST POPUP CAPSLOCK -->
+    <div class="toast-popup" id="toast-manager"></div>
+
+    <!-- --- JAVASCRIPT LOGIC ENGINE --- -->
+    <script>
+      // GLOBAL CONTROLS
+      let audioContext = null;
+      let oscillator = null;
+      let gainNode = null;
+      let isAudioPlaying = false;
+      let loveMeterInterval = null;
+      let loveMeterValue = 0;
+      let currentQuoteIndex = 0;
+
+      // INITIALIZATION DATA
+      const letterText =
+        "إلى ملكة قلبي ونبض حياتي نفين.. أكتب لكي هذه الكلمات لأذكرك في كل لحظة أنكِ الأمان الذي بحثت عنه طوال عمري. أعدكِ أمام الله وأمام نفسي أن أكون لكِ السند والملجأ والحضن الدافئ الذي لا يتخلى أبداً. سأحميكِ بكل ما أوتيت من قوة، وسأظل مخلصاً لحبنا، داعماً لأحلامك، ومحباً لتفاصيلك الصغيرة قبل الكبيرة. أنتي سلامي الداخلي في هذا العالم الصاخب.. أحبك اليوم، غداً، وإلى مالانهاية.. ❤️";
+
+      // CANVAS PARTICLES ENGINE CONFIG
+      const canvas = document.getElementById("canvas-ambient");
+      const ctx = canvas.getContext("2d");
+      let particlesArray = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      class Particle {
+        constructor(x, y, size, speedX, speedY, type) {
+          this.x = x;
+          this.y = y;
+          this.size = size;
+          this.speedX = speedX;
+          this.speedY = speedY;
+          this.type = type; // 'star', 'heart', 'burst'
+          this.opacity = Math.random() * 0.5 + 0.3;
+          this.rotation = Math.random() * Math.PI;
+          this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+        }
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.opacity;
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+
+          if (this.type === "heart" || this.type === "burst") {
+            ctx.fillStyle = this.type === "burst" ? "#ff85a2" : "#ff4d6d";
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            // Standard parametric geometric curves for scaling canvas hearts accurately
+            ctx.bezierCurveTo(
+              -this.size / 2,
+              -this.size / 2,
+              -this.size,
+              this.size / 3,
+              0,
+              this.size,
+            );
+            ctx.bezierCurveTo(
+              this.size,
+              this.size / 3,
+              this.size / 2,
+              -this.size / 2,
+              0,
+              0,
+            );
+            ctx.fill();
+          } else {
+            // Star implementation
+            ctx.fillStyle = "#9d4edd";
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+              ctx.lineTo(0, -this.size);
+              ctx.rotate(Math.PI / 5);
+              ctx.lineTo(0, -this.size / 2);
+              ctx.rotate(Math.PI / 5);
+            }
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.rotation += this.rotationSpeed;
+
+          if (this.type === "burst") {
+            this.opacity -= 0.015;
+            this.size *= 0.98;
+          } else {
+            if (this.y < -20) {
+              this.y = canvas.height + 20;
+              this.x = Math.random() * canvas.width;
+            }
+          }
+        }
+      }
+
+      function initParticlesSystem() {
+        // Stars configuration
+        for (let i = 0; i < 40; i++) {
+          particlesArray.push(
+            new Particle(
+              Math.random() * canvas.width,
+              Math.random() * canvas.height,
+              Math.random() * 4 + 2,
+              (Math.random() - 0.5) * 0.3,
+              -(Math.random() * 0.5 + 0.2),
+              "star",
+            ),
+          );
+        }
+        // Hearts configuration
+        for (let i = 0; i < 25; i++) {
+          particlesArray.push(
+            new Particle(
+              Math.random() * canvas.width,
+              Math.random() * canvas.height,
+              Math.random() * 8 + 6,
+              (Math.random() - 0.5) * 0.4,
+              -(Math.random() * 0.6 + 0.3),
+              "heart",
+            ),
+          );
+        }
+      }
+
+      function createExplosionBurst(x, y) {
+        for (let i = 0; i < 35; i++) {
+          const size = Math.random() * 10 + 6;
+          const speedX = (Math.random() - 0.5) * 8;
+          const speedY = (Math.random() - 0.5) * 8 - 2;
+          particlesArray.push(
+            new Particle(x, y, size, speedX, speedY, "burst"),
+          );
+        }
+      }
+
+      function animateParticlesLoop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particlesArray.length; i++) {
+          particlesArray[i].update();
+          particlesArray[i].draw();
+          if (
+            particlesArray[i].type === "burst" &&
+            particlesArray[i].opacity <= 0
+          ) {
+            particlesArray.splice(i, 1);
+            i--;
+          }
+        }
+        requestAnimationFrame(animateParticlesLoop);
+      }
+
+      // SCROLL REVEAL MANAGEMENT INTERFACE
+      const revealNodes = document.querySelectorAll(".reveal-node");
+      function evalScrollReveal() {
+        const triggerBottom = window.innerHeight * 0.88;
+        revealNodes.forEach((node) => {
+          const nodeTop = node.getBoundingClientRect().top;
+          if (nodeTop < triggerBottom) {
+            node.classList.add("active");
+          }
+        });
+      }
+      window.addEventListener("scroll", evalScrollReveal);
+
+      // INTRO OUTBOUND EXIT SEQUENCER
+      window.addEventListener("load", () => {
+        initParticlesSystem();
+        animateParticlesLoop();
+
+        setTimeout(() => {
+          const intro = document.getElementById("intro-portal");
+          intro.style.opacity = "0";
+          setTimeout(() => {
+            intro.style.display = "none";
+            evalScrollReveal();
+            initTypewriterEngine();
+          }, 1000);
+        }, 2500);
+      });
+
+      // SAFE INTERNAL HARMONIC MULTI-TONE ROMANTIC AUDIO SYNTHESIS
+      function initAudioContext() {
+        if (!audioContext) {
+          audioContext = new (
+            window.AudioContext || window.webkitAudioContext
+          )();
+        }
+      }
+
+      function runEmbeddedMelodyLoop() {
+        if (!isAudioPlaying) return;
+        initAudioContext();
+
+        // Progressive Harmonic Romantic Chord Progression: Am - F - C - G
+        let notes = [
+          220.0, 261.63, 329.63, 174.61, 218.27, 261.63, 261.63, 329.63, 392.0,
+          196.0, 246.94, 293.66,
+        ];
+        let currentToneIndex = 0;
+
+        function playNextTone() {
+          if (!isAudioPlaying) return;
+
+          oscillator = audioContext.createOscillator();
+          gainNode = audioContext.createGain();
+
+          oscillator.type = "sine"; // Soft romantic tone profile
+          oscillator.frequency.setValueAtTime(
+            notes[currentToneIndex % notes.length],
+            audioContext.currentTime,
+          );
+
+          // Low-pass filter to smooth acoustics out further
+          let filter = audioContext.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(800, audioContext.currentTime);
+
+          gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+          gainNode.gain.linearRampToValueAtTime(
+            0.12,
+            audioContext.currentTime + 0.8,
+          );
+          gainNode.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + 3.8,
+          );
+
+          oscillator.connect(filter);
+          filter.connect(gainNode);
+          gainNode.connect(audioContext.destination);
+
+          oscillator.start();
+          oscillator.stop(audioContext.currentTime + 4.0);
+
+          currentToneIndex++;
+          setTimeout(playNextTone, 2200);
+        }
+
+        playNextTone();
+      }
+
+      function toggleAudioSystem() {
+        const controller = document.getElementById("global-music-engine");
+        const label = document.getElementById("music-engine-status");
+
+        if (!isAudioPlaying) {
+          isAudioPlaying = true;
+          controller.classList.add("playing");
+          label.textContent = "موسيقى الحب تعمل ✨";
+          runEmbeddedMelodyLoop();
+        } else {
+          isAudioPlaying = false;
+          controller.classList.remove("playing");
+          label.textContent = "تشغيل الموسيقى 🎵";
+          if (audioContext) {
+            audioContext.close().then(() => {
+              audioContext = null;
+            });
+          }
+        }
+      }
+
+      // HERO CAPSLOCK DETONATOR
+      function triggerLoveSurge(btn) {
+        const rect = btn.getBoundingClientRect();
+        createExplosionBurst(
+          rect.left + rect.width / 2 + window.scrollX,
+          rect.top + rect.height / 2 + window.scrollY,
+        );
+
+        // Show hidden message block safely
+        document
+          .getElementById("hero-secret-capsule")
+          .classList.add("unveiled");
+        showToastMessage("تم فتح الرسالة السرية لقلبك يا نفين 🥺❤️");
+
+        // Trigger 3 random full screen micro detonations
+        for (let i = 0; i < 3; i++) {
+          setTimeout(
+            () => {
+              createExplosionBurst(
+                Math.random() * canvas.width,
+                Math.random() * canvas.height,
+              );
+            },
+            (i + 1) * 300,
+          );
+        }
+      }
+
+      // TYPEWRITER SYSTEM ENGINE
+      function initTypewriterEngine() {
+        const target = document.getElementById("autotype-letter-container");
+        let index = 0;
+        target.innerHTML =
+          '<span id="letter-content-holder"></span><span class="typewriter-cursor">|</span>';
+        const textHolder = document.getElementById("letter-content-holder");
+
+        function typeNextChar() {
+          if (index < letterText.length) {
+            textHolder.textContent += letterText.charAt(index);
+            index++;
+            setTimeout(typeNextChar, 45);
+          } else {
+            document.querySelector(".typewriter-cursor").style.display = "none";
+          }
+        }
+        // Trigger auto-typing when section scrolls closely into focus range
+        const checkTypewriterScroll = () => {
+          const rect = target.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.85) {
+            typeNextChar();
+            window.removeEventListener("scroll", checkTypewriterScroll);
+          }
+        };
+        window.addEventListener("scroll", checkTypewriterScroll);
+      }
+
+      // MEMORIES INTERACTIVE NOTIFIER
+      function triggerLocalSparkle(event, msg) {
+        createExplosionBurst(event.pageX, event.pageY);
+        showToastMessage(msg);
+      }
+
+      // TOAST ENGINE CONTROLLER
+      function showToastMessage(msg) {
+        const toast = document.getElementById("toast-manager");
+        toast.textContent = msg;
+        toast.classList.add("visible");
+        setTimeout(() => {
+          toast.classList.remove("visible");
+        }, 3500);
+      }
+
+      // LOVE METER LONG PRESS LOGIC FIELD
+      function startLoveMeterFill() {
+        if (loveMeterInterval) return;
+        loveMeterInterval = setInterval(() => {
+          if (loveMeterValue < 100) {
+            loveMeterValue += 1;
+            updateLoveMeterUI();
+          } else {
+            clearInterval(loveMeterInterval);
+            loveMeterInterval = null;
+            triggerMaxLoveMilestone();
+          }
+        }, 30);
+      }
+
+      function stopLoveMeterFill() {
+        if (loveMeterInterval) {
+          clearInterval(loveMeterInterval);
+          loveMeterInterval = null;
+        }
+      }
+
+      function updateLoveMeterUI() {
+        document.getElementById("love-meter-fluid").style.width =
+          loveMeterValue + "%";
+        document.getElementById("love-meter-counter").textContent =
+          loveMeterValue === 100 ? "∞ حب لا ينتهي ومطلق" : loveMeterValue + "%";
+      }
+
+      function triggerMaxLoveMilestone() {
+        showToastMessage("وصلتي لأعلى مستويات الحب في قلبي! ❤️🔥");
+        // Screen wide fireworks simulation loop
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            createExplosionBurst(
+              Math.random() * canvas.width,
+              Math.random() * canvas.height,
+            );
+          }, i * 250);
+        }
+      }
+
+      // QUOTE SLIDER ENGINE SYSTEM
+      const quotes = document.querySelectorAll(".quote-slide");
+      setInterval(() => {
+        quotes[currentQuoteIndex].classList.remove("active-slide");
+        currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+        quotes[currentQuoteIndex].classList.add("active-slide");
+      }, 4000);
+
+      // MOUSE COORDINATE PARTICLE INTEGRATION FOR HIGH END INTERACTIVITY
+      window.addEventListener("click", (e) => {
+        createExplosionBurst(e.pageX, e.pageY);
+      });
+    </script>
+  </body>
+</html>
